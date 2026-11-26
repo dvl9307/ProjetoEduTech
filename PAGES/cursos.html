@@ -1,72 +1,71 @@
-<!DOCTYPE html> <!-- Específica o Tipo de Documento - HTML 5 -->
+
+<!DOCTYPE html> <!-- Especifica o Tipo de Documento - HTML 5 -->
 <html lang="pt-BR">
-    <head> <!-- CABEÇA DO SITE - CONFIGURAÇÕES E METADADOS-->
-       <title>Cursos - EduTech</title> <!--Título que aparece na aba do navegador-->
-        <meta charset="UTF-8"> <!--Permite acentos, cedilha e caracteres especiais-->
-        <meta name="viewport" content="width=device-width,initial-scale=1.0"> <!--Adapta o site para o tamanho da tela do dispositivo móvel -->
-        <meta name="description" content="Conheça os cursos da EduTech"> <!--Pequena descrição do site para Navegadores e Compartilhamento-->
-        <link rel="stylesheet" href="../CSS/style.css"> <!--Linka o código HTML com a página do CSS-->
-    </head>
 
-    <body> <!-- CORPO DO SITE - CONTEÚDO VISÍVEL PARA TODOS-->
+<head>
+    <!-- CABEÇA DO SITE - CONFIGURAÇÕES E METADADOS -->
+    <title>Cursos - EduTech</title>
 
-        <header> <!-- CABEÇALHO DO CORPO DO SITE -->
-                <div>
-                    <a href="index.html" class="logo">Edu<span>Tech</span></a>
-                </div>
-                <nav class="menu">
-                    <a href="index.html">Início</a>
-                    <a href="sobre.html">Sobre</a>
-                    <a href="cursos.html" class="ativo">Cursos</a>
-                    <a href="contato.html">Contato</a>
-                </nav>
-         
-        </header>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça os cursos da EduTech">
 
-        <!-- CONTEÚDO DA PÁGINA DO SITE -->
-        <main>
-              <!-- Seção dos cursos -->
-              <section class="cursos">
-                    <h2>Nossos Cursos</h2>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
 
-                <div class="cursos-grid"> <!-- Container que o CSS usa pra montar o grid dos cursos -->
-                    <!-- CARDS DOS CURSOS -->
-                     <a href="PAGES/curso1" class="curso">
-                        <h3>Desenvolvimento WEB</h3>
-                        <img src="../IMAGES/DesenvolvimentoWEB.png" alt="Desenvolvimento WEB">
-                        <p>Aprenda HTML, CSS, JS e práticas modernas
-                            de desenvolvimento.
-                        </p>
-                        <strong>CH:</strong> 40h
-                     </a>
+<body>
+    <!-- CABEÇALHO DO CORPO DO SITE -->
+    <header>
+        <div>
+            <a href="index.html" class="logo">Edu<span>Tech</span></a>
+        </div>
 
-                     <a href="PAGES/curso2" class="curso">
-                        <h3>Desenvolvimento WEB</h3>
-                        <img src="../IMAGES/InformáticaBásica.jpg" alt="Informática Básica">
-                        <p>Domine o uso do computador e aplicativos essenciais
-                        </p>
-                        <strong>CH:</strong> 30h
-                     </a>
+        <nav class="menu">
+            <a href="index.html">Início</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="cursos.html" class="ativo">Cursos</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </header>
 
-                     <a href="PAGES/curso3" class="curso">
-                        <h3>Jogos Digitais</h3>
-                        <img src="../IMAGES/JogosDigitais.jpg" alt="Jogos Digitais">
-                        <p>Aprenda a desenvolver jogos digitais desde o design até a programação.
-                        </p>
-                        <strong>CH:</strong> 60h
-                     </a>
-                </div>
-              </section>
-            
-        </main>
+    <!-- CONTEÚDO DA PÁGINA DO SITE -->
+    <main>
 
-        <!-- -------------------------- -->
+        <!-- Seção dos cursos -->
+        <section class="cursos">
 
-        <footer> <!-- RODAPÉ DO CORPO DO SITE -->
-            <p>2026 EduTech. Todos direitos reservados</p>
-            <p><a href="contato.html">Entre em contato</a></p>
-        </footer>
+            <h2>Nossos Cursos</h2>
 
-    </body>
+            <!-- Campo de busca -->
+            <input
+                type="text"
+                id="buscaCursos"
+                placeholder="Buscar cursos..."
+            >
 
+            <!-- Container que o CSS usa para montar o grid dos cursos -->
+            <!-- O JavaScript vai inserir os cards aqui -->
+            <div class="cursos-grid" id="listaCursos">
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ DO CORPO DO SITE -->
+    <footer>
+
+        <p>2026 EduTech. Todos direitos reservados</p>
+
+        <p>
+            <a href="contato.html">Entre em contato</a>
+        </p>
+
+    </footer>
+
+    <!-- Link do JavaScript -->
+    <script src="../JS/cursos.js"></script>
+
+</body>
 </html>
