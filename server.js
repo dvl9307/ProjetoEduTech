@@ -5,77 +5,104 @@ const express = require("express");
 const cors = require("cors");
 
 // 3 - Importa a conexão com o banco de dados
-const db = require("db.js");
+const db = require("./db.JS");
 
-// 4 - Importar o session que permite gerenciar sessões de usuário
+// 4 - Impoorta o session que permite gerenciar sessões de usuário
 const session = require("express-session");
 
-// 5 - Importa o bcryptsjs - para criptografar e comparar senhas
+// 5 - Importa o bcrypt para criptografar e comparar/descriptografar senhas
 const bcrypt = require("bcryptjs");
 
 // 6 - Cria o SERVIDOR  (como ligar um PC)
 const app = express();
 
-// 4 - Ativa o CORS  - libera a comunicação 
-//      entre front-end e back-end
-app.use(cors());
+// 7 - Cria uma lista de instâncias de conexões com FRONT-END
+const listOrigins = [
+    "http://localhost:5500", //Ambiente local LiveServer
+    "http://127.0.0.1:5500", //Ambiente local LiveServer
+    "http://localhost:5501", //Ambiente local LiveServer
+    "https://davipereiravalverdefilho.github.io/" // Dominio do FRONT-END em produção
+]
 
-// 5 - Ativa o leitor de JSON 
-//   - permite entender os dados recebidos
-// sem isso, o servidor não consegue ler o que o form envia
+// 8 - Ativa o CORS  - libera a comunicação entre front-end e back-end
+app.use(cors({
+    origin: listOrigins, // Só aceita requisições dessas origens
+    crendentials: true,// Permite enviar cookies
+    methods: ["GET","POST","PUT","DELETE","OPITONS"], // Métodos HTTP permitidos no site
+    allowedHeaders: ["Content-Type","Authorization"] // Cabeçalhos aceitos
+}));
+
+// 9 - Ativa o leitor de JSON 
+//   - permite entender os dados recebidos sem isso, o servidor não consegue ler o que o form envia
 app.use(express.json());
 
-// 6 - Define a rota do tipo POST "/contato"
+// 10 - Configuração de Sessão (do navegador)
+const sessionConfig = {
+    secret: process.env.SESSION_SECRET, // Chave secreta que protege sua sessão
+    ressave: false, // Não salva a sessão se não houver alterações
+    name: "edutech.sid", //Nome personalizado do cookie de sessão
+    saveUninitialized: false, // Não cria sessão para usuários não logados
+    cookie: {
+        httpOnly: true, // Bloqueia o acesso via JavaScript
+        maxAge: 100 * 60 * 60 //sessão expira em 1hora
+    }
+}
+
+// 11 - Configura a sessão do Servidor
+app.use(session(sessionConfig));
+
+// 10 - Define a rota do tipo POST "/contato"
 // Quando o form enviar dados para /contato, 
 // essa função executa 
 app.post("/contato",(req,res) => {
-    // 7 - req-body contém os 
+    
+    // 11 - req-body contém os 
     // dados enviados pelo form (nome,email,mensagem)
     console.log(req.body);   
         // Mostra os dados no terminal pra você ver
     
-    // 8 - Envia uma resposta de volta para o navegador
+    // 12 - Envia uma resposta de volta para o navegador
     res.send("Mensagem recebida com sucesso!");
-    });
+});
     
 app.post("/cadastro",async (req,res) => {
     try{
-        //const nome =  req.body.nome
+        //const nome = req.body.nome
         //const email = req.body.email
         //const senha = req.body.senha
 
-        const {nome,email,senha} = req.body // forma destruturada JS
+        const {nome,email,senha} =req.body
 
         if(!nome || !email || !senha){
             return res.status(400).json({erro:"Preencha todos os campos"})
-        }
+    }
 
-        // Cria um array[rows] e guardo dentro o resultado do select
-        const [rows] =  db.execute("SELECT id FROM tb_usuarios WHERE email=?",[email])
-        // busca se o e-mail existe no banco e retorna o id
-        if(rows.length > 0){
-            return res.status(409).json({erro:"E-mail já cadastrado"})
-        }
+    // Crio uma array[rows] e guardo dentro o resultado do select
+    const [rows] = db.execute("SELECT id FROM tb_usuarios WHERE email = ?", [email]);
+    // busca se o email existe no banco e retorna o id
 
-        // Criptografa a senha e guarda dentro da variável
-        const senhaHash = await bcrypt.hash(senha,10);
-            // gera o hash da senha com custo 10(mais seguro)
+    if(rows.length > 0){
+        return res.status(409).json({erro:"Email já cadastrado"})
+    }
 
-        await db.execute("INSERT INTO tb_usuarios(nome,email,senha) VALUES(?,?,?)",
-            [nome,email,senhaHash])
-            // substitui os ? pelos valores reais vindo do form
-        
-        res.status(201).json({mensagem: "Cadastro realizado com sucesso"})
-            // retorna 201 (criado com sucesso)
-    
+    // Criptografa a senmha e guarda dentro da variável
+    const senhaHash = await bcrypt.hash(senha, 10); // gera o hash da senha com custo 10(mais seguro)
+
+    await db.execute("INSERT INTO tb_usuarios(nome,email,senha) VALUES(?,?,?)", [nome,email,senhaHash]);
+    // Substitui os "?" pelos valores reais vindos do form
+
+    res.status(201).json({mensagem:"Usuário cadastrado com sucesso!"});
+    // Retorna 201 (criado com sucesso)
+
     } catch(erro){
         // Retorna 500 se o servidor não conseguir cadastrar
-        console.error(erro); // aparece no terminal pro dev
-        res.status(500).json({erro: "Erro ao cadastrar usuário!"})
-    }
+        console.error(erro); // Aparece no terminal para o DEV
+        res.status(500).json({erro:"Erro a ocadastrar usuário!"})
+     }
 })    
-
-aapp.post("/login",async (req,res) => {
+// Define a rota POST "/Login"
+// Aponta para login.html
+app.post("/login",async (req,res) => {
     try {
         const email = req.body.email;
         const senha = req.body.senha;
@@ -102,17 +129,25 @@ aapp.post("/login",async (req,res) => {
         if(!senhaCorreta){
             // senhaHash for diferente da senha digitada = false
             return res.status(401).json({erro: "Senha inválida!"})
-            req.session.usuario = {
-                // cria a sessão do servidor com os dados do usuário
-                id : usuario.id, //ID interno do usuário
-                nome : usuario.nome, // nome para exbir da interface
-                email : usuario.email // email para
-            }
-            res.status(200).json({mensagem: "Login realizado com sucesso!"})
-            }
         }
-     catch(erro){
+        req.session.usuario = {
+            // Cria a sessão do servidor com os dados do usuário
+            id : usuario.id, // IS interno de usuário
+            nome : usuario.nome, // Nome para exibir na interface
+            email : usuario.email // Email para referencia futura
+        }
+        res.status(200).json({mensagem: "Login realizado com sucesso!"})
+        // status 200 => sucesso
+
+    } catch(erro){
     console.error(erro); // Aparece no terminal
-    res.status(200).json({erro: "Erro ao fazer login"})
+    res.status(500).json({erro: "Erro ao fazer login"})
     }
+})  
+
+    // 9 - Inicia o servidor na porta 3000
+    // Depois disso, o servidor fica "ouvindo" por novas mensagens
+    app.listen(3000, ()=>{
+        console.log("Sevidor rodando em http://localhost:3000");
     });
+ 

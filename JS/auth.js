@@ -1,4 +1,5 @@
 const formCadastro = document.getElementById("formCadastro");
+const mensagem = document.getElementById("mensagemCadastro");
 
 // Cria uma variável para receber a URL da Requisição API
 const API_URL = "http://localhost:3000";
@@ -28,7 +29,7 @@ if(formCadastro){
             mensagem.textContent = "As senhas não são iguais"
             return
         }
-    })
+   
 
     try{
         //Enviar os dados para o servidor
@@ -63,8 +64,10 @@ if(formLogin){
         event.preventDefault(); // Cancela o recarregamento
 
         // Lê o que o usuário digitou
+         const nome = document.getElementById("nomeLogin").value;
          const email = document.getElementById("emailLogin").value;
          const senha = document.getElementById("senhaLogin").value;
+         const confirmarSenha = document.getElementById("confirmarSenhaLogin").value;
          const mensagem = document.getElementById("mensagemLogin");
          mensagem.textContent = ""; // Apaga mensagem no paragrafo
 
@@ -100,4 +103,4 @@ if(formLogin){
                 //aparece no parágrafo para o usuário
          }
     })
-}
+
