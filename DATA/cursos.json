@@ -1,24 +1,38 @@
-
 [
     {
         "id": 1,
         "titulo": "Desenvolvimento WEB",
-        "descricao": "Aprenda HTML, CSS, JS e práticas modernas de desenvolvimento",
+        "descricao": "Aprenda HTML, CSS, JS e práticas modernas de desenvolvimento.",
         "cargaHoraria": 40,
-        "img": "../IMAGES/DesenvolvimentoWEB.png"
+        "img": "../IMAGES/DesenvolvimentoWEB.png",
+        "objetivo": "Desenvolver páginas web modernas, responsivas e organizadas.",
+        "publico": "Indicado para estudantes iniciantes que desejam aprender desenvolvimento web.",
+        "conteudo": "HTML, CSS, JavaScript, responsividade, organização de arquivos e boas práticas.",
+        "modalidade": "Presencial com práticas em laboratório.",
+        "nivel": "Iniciante"
     },
     {
         "id": 2,
         "titulo": "Informática Básica",
         "descricao": "Domine o uso do computador e aplicativos essenciais",
         "cargaHoraria": 30,
-        "img": "../IMAGES/InformáticaBásica.jpg"
+        "img": "../IMAGES/InformáticaBásica.jpg",
+        "objetivo": "Capacitar o aluno para utilizar o computador de forma segura, produtiva e organizada.",
+        "publico": "Indicado para quem deseja desenvolver conhecimentos básicos em informática.",
+        "conteudo": "Windows, internet, e-mail, organização de arquivos, Word, Excel e PowerPoint básico.",
+        "modalidade": "Presencial",
+        "nivel": "Básico"
     },
     {
         "id": 3,
-        "titulo": "Jogos digitais",
+        "titulo": "Jogos Digitais",
         "descricao": "Aprenda a desenvolver jogos digitais desde o design até a programação.",
         "cargaHoraria": 60,
-        "img": "../IMAGES/JogosDigitais.jpg"
+        "img": "../IMAGES/JogosDigitais.jpg",
+        "objetivo": "Introduzir conceitos de criação de jogos, lógica de programação e desenvolvimento interativo.",
+        "publico": "Indicado para estudantes interessados em games, programação e criatividade digital.",
+        "conteudo": "Lógica de jogos, personagens, cenários, interatividade, mecânicas básicas e publicação de protótipos.",
+        "modalidade": "Presencial com atividades práticas",
+        "nivel": "Intermediário"
     }
 ]

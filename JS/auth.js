@@ -1,106 +1,140 @@
-const formCadastro = document.getElementById("formCadastro");
-const mensagem = document.getElementById("mensagemCadastro");
-
-// Cria uma variável para receber a URL da Requisição API
+// Troque pela URL real do seu back-end quando publicar
 const API_URL = "http://localhost:3000";
-// use localhost para desenvolvimento local
-// use o link do Render para produção / quando publicar o site
 
-if(formCadastro){
-    formCadastro.addEventListener("submit", function(evento){
-        evento.preventDefault() // evita que o form atualize a pagina
+const formCadastro = document.getElementById("formCadastro");
+const formLogin = document.getElementById("formLogin");
 
-        const nome = document.getElementById("nomeCadastro").value;
-        const email = document.getElementById("emailCadastro").value;
-        const senha = document.getElementById("senhaCadastro").value;
-        const confirmarSenha = document.getElementById("confirmarSenhaCadastro").value;
-        const mensagem = document.getElementById("mensagemCadastro")
-
-        // acessar o parágrafo e limpar ele
-        mensagem.textContent = ""
-
-        // VALIDAÇÃO - Campo vazio > interrompe
-        if(!nome || !email || !senha || !confirmarSenha){
-            mensagem.textContent = "Preencha todos os campos"
-            return
-        }
-        // VALIDAÇÃO - Senhas diferentes > interrompe
-        if(senha !== confirmarSenha){
-            mensagem.textContent = "As senhas não são iguais"
-            return
-        }
-   
-
-    try{
-        //Enviar os dados para o servidor
-        const resposta = fetch(`${API_URL}/cadastro`, {
-            method: "POST",
-            headers: {"Content-Type":"application/json"},
-            body: JSON.stringify({nome,email,senha})
-        });
-
-        // Lê a resposta como objeto JS
-        const dados = resposta.json();
-
-        //Exibe mensagem de sucesso JS
-        mensagem.textContent = dados.mensagem || dados.erro
-        
-        // 200 - 299 = sucesso > limpa o form
-        if(resposta.ok){
-            formCadastro.reset()
-        }
-
-    } catch(erro){
-        mensagem.textContent = erro
-    }
+function exibirMensagem(elemento, texto, tipo = "erro") {
+    if (!elemento) return;
+    elemento.textContent = texto;
+    elemento.dataset.tipo = tipo; // ex.: use [data-tipo="sucesso"] e [data-tipo="erro"] no CSS
 }
 
+async function lerRespostaJson(resposta) {
+    const contentType = resposta.headers.get("content-type") || "";
+    return contentType.includes("application/json") ? await resposta.json() : null;
+}
 
-const formLogin = document.getElementById("formLogin")
+if (formCadastro) {
+    formCadastro.addEventListener("submit", async function (evento) {
+        evento.preventDefault();
 
-if(formLogin){
-    // Escuta o envio do form
-    formLogin.addEventListener("submit", async function(event){
-        event.preventDefault(); // Cancela o recarregamento
+        const mensagem = document.getElementById("mensagemCadastro");
+        const botaoSubmit = formCadastro.querySelector('button[type="submit"]');
 
-        // Lê o que o usuário digitou
-         const nome = document.getElementById("nomeLogin").value;
-         const email = document.getElementById("emailLogin").value;
-         const senha = document.getElementById("senhaLogin").value;
-         const confirmarSenha = document.getElementById("confirmarSenhaLogin").value;
-         const mensagem = document.getElementById("mensagemLogin");
-         mensagem.textContent = ""; // Apaga mensagem no paragrafo
+        const nome = document.getElementById("nomeCadastro").value.trim();
+        const email = document.getElementById("emailCadastro").value.trim().toLowerCase();
+        const senha = document.getElementById("senhaCadastro").value;
+        const confirmarSenha = document.getElementById("confirmarSenhaCadastro").value;
 
-         // VALIDAÇÃO DE CAMPOS OBRIGATÓRIOS
-         if(!email || !senha){
-            mensagem.textContent = "Preencha e-mail e senha"
-            return
-         }
+        exibirMensagem(mensagem, "");
 
-         try{
-            // Envia os dados para o servidor via POST
-            const resposta = await fetch(`${API_URL}/login`,{
+        if (!nome || !email || !senha || !confirmarSenha) {
+            exibirMensagem(mensagem, "Preencha todos os campos.", "erro");
+            return;
+        }
+
+        if (senha.length < 6) {
+            exibirMensagem(mensagem, "A senha deve ter pelo menos 6 caracteres.", "erro");
+            return;
+        }
+
+        if (senha !== confirmarSenha) {
+            exibirMensagem(mensagem, "As senhas não são iguais.", "erro");
+            return;
+        }
+
+        try {
+            if (botaoSubmit) botaoSubmit.disabled = true;
+
+            const resposta = await fetch(`${API_URL}/cadastro`, {
                 method: "POST",
-                headers: {"Content-Type":"application/json"},
-                credentials: "include",     
-                    // Necessário para os cookie da sessão funcionar
-                body: JSON.stringify({email,senha})
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ nome, email, senha })
             });
 
-            // Lê a resposta do servidor como objeto JS
-            const dados = await resposta.json();
+            const dados = await lerRespostaJson(resposta);
 
-            // Exibe a mensagem de sucesso ou erro retornada pela API
-            mensagem.textContent = dados.mensagem || dados.erro
-
-            // Login OK -> redireciona para pagina de cursos
-            if(resposta.ok){
-                window.location.href("../PAGES/cursos.html")
+            if (!resposta.ok) {
+                exibirMensagem(
+                    mensagem,
+                    (dados && (dados.erro || dados.mensagem)) ||
+                    `Erro no cadastro (status ${resposta.status}).`,
+                    "erro"
+                );
+                return;
             }
-         } catch(erro){
-            console.log(erro); //aparece no terminal para o dev
-            mensagem.textContent="Erro ao conectar com o servidor!"
-                //aparece no parágrafo para o usuário
-         }
-    })
 
+            exibirMensagem(
+                mensagem,
+                (dados && dados.mensagem) || "Cadastro realizado com sucesso!",
+                "sucesso"
+            );
+            formCadastro.reset();
+        } catch (erro) {
+            exibirMensagem(mensagem, "Erro ao conectar com o servidor!", "erro");
+            console.error("Erro no fetch de cadastro:", erro);
+        } finally {
+            if (botaoSubmit) botaoSubmit.disabled = false;
+        }
+    });
+}
+
+if (formLogin) {
+    formLogin.addEventListener("submit", async function (evento) {
+        evento.preventDefault();
+
+        const mensagem = document.getElementById("mensagemLogin");
+        const botaoSubmit = formLogin.querySelector('button[type="submit"]');
+
+        const email = document.getElementById("emailLogin").value.trim().toLowerCase();
+        const senha = document.getElementById("senhaLogin").value;
+
+        exibirMensagem(mensagem, "");
+
+        if (!email || !senha) {
+            exibirMensagem(mensagem, "Preencha e-mail e senha.", "erro");
+            return;
+        }
+
+        try {
+            if (botaoSubmit) botaoSubmit.disabled = true;
+
+            const resposta = await fetch(`${API_URL}/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ email, senha })
+            });
+
+            const dados = await lerRespostaJson(resposta);
+
+            if (!resposta.ok) {
+                exibirMensagem(
+                    mensagem,
+                    (dados && (dados.erro || dados.mensagem)) ||
+                    `Erro no login (status ${resposta.status}).`,
+                    "erro"
+                );
+                return;
+            }
+
+            exibirMensagem(
+                mensagem,
+                (dados && dados.mensagem) || "Login realizado com sucesso!",
+                "sucesso"
+            );
+
+            // Redireciona após mostrar a mensagem (ajuste "index.html" se quiser outra página)
+            setTimeout(() => {
+    window.location.href = "../index.html";
+}, 800);
+        } catch (erro) {
+            exibirMensagem(mensagem, "Erro ao conectar com o servidor!", "erro");
+            console.error("Erro no fetch de login:", erro);
+        } finally {
+            if (botaoSubmit) botaoSubmit.disabled = false;
+        }
+    });
+}

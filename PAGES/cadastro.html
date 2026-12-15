@@ -1,63 +1,63 @@
-<!DOCTYPE html> <!-- Específica o Tipo de Documento - HTML 5 -->
+<!DOCTYPE html> <!-- Especifica o Tipo de Documento - HTML 5 -->
 <html lang="pt-BR">
-    
-    <head> <!-- CABEÇA DO SITE - CONFIGURAÇÕES E METADADOS-->
-       <title>Cadastro - EduTech</title> <!--Título que aparece na aba do navegador-->
-        <meta charset="UTF-8"> <!--Permite acentos, cedilha e caracteres especiais-->
-        <meta name="viewport" content="width=device-width,initial-scale=1.0"> <!--Adapta o site para o tamanho da tela do dispositivo móvel -->
-        <meta name="description" content="Conheça os cursos da EduTech"> <!--Pequena descrição do site para Navegadores e Compartilhamento-->
-        <link rel="stylesheet" href="../CSS/style.css"> <!--Linka o código HTML com a página do CSS-->
-    </head>
 
-    <body> <!-- CORPO DO SITE - CONTEÚDO VISÍVEL PARA TODOS-->
+<head> <!-- CABEÇA DO SITE - CONFIGURAÇÕES E METADADOS -->
+    <title>Cadastro - EduTech</title> <!-- Título que aparece na aba do navegador -->
+    <meta charset="UTF-8"> <!-- Permite acentos, cedilha e caracteres especiais -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta o site para o tamanho da tela do dispositivo móvel -->
+    <meta name="description" content="Conheça os cursos da EduTech"> <!-- Pequena descrição do site para Navegadores e Compartilhamento -->
+    <link rel="stylesheet" href="../CSS/style.css"> <!-- Linka o código HTML com a página do CSS -->
+</head>
 
-        <header> <!-- CABEÇALHO DO CORPO DO SITE -->
-                <div>
-                    <a href="index.html" class="logo" >Edu<span>Tech</span></a>
-                </div>
-                <nav class="menu">
-                    <a href="index.html">Início</a>
-                    <a href="sobre.html">Sobre</a>
-                    <a href="cursos.html">Cursos</a>
-                    <a href="contato.html">Contato</a>
-                </nav>
-         
-        </header>
+<body> <!-- CORPO DO SITE - CONTEÚDO VISÍVEL PARA TODOS -->
 
-        <!-- CONTEÚDO DA PÁGINA DO SITE -->
-        <main>
-              <section id="formCadastro" class="cadastro">
-                      <h1>Cadastre-se</h1>
-                      <p>Crie sua conta na EduTech</p>
-                      <form class="cadastroForm">
-                            <label for="nomeCadastro">Nome Completo</label>
-                            <input id="nomeCadastro" type="text" required>
-                            <br>
-                            <label for="emailCadastro">E-mail</label>
-                            <input id="emailCadastro" type="email" required>
-                            <br>
-                            <label for="senhaCadastro">Senha</label>
-                            <input id="senhaCadastro" type="password" required>
-                            <br>
-                            <label for="confirmarSenhaCadastro">Confirmar Senha</label>
-                            <input id="confirmarSenhaCadastro" type="password" required>
-                            <br>
-                            <button type="submit">Cadastrar</button>
-                            <p id="mensagemCadastro"></p>
-                      </form>
-                      <p>Já possui uma conta? <a href="login.html">Fazer Login</a></p>
-              </section>
-            
-        </main>
+    <header> <!-- CABEÇALHO DO CORPO DO SITE -->
+        <div>
+           <a href="../index.html" class="logo">Edu<span>Tech</span></a>
+        </div>
+       <nav class="menu">
+    <a href="../index.html">Início</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="cursos.html" class="ativo">Cursos</a>
+    <a href="contato.html">Contato</a>
+    <button id="btnLogout" type="button">Sair</button>
+     <a class="curso" href="PAGES/detalhes-curso.html">
+        </nav>
+    </header>
 
-        <!-- -------------------------- -->
+    <!-- CONTEÚDO DA PÁGINA DO SITE -->
+    <main>
+        <section class="cadastro">
+            <h1>Cadastre-se</h1>
+            <p>Crie sua conta na EduTech</p>
+            <form id="formCadastro" class="cadastroForm" novalidate>
+                <label for="nomeCadastro">Nome Completo</label>
+                <input id="nomeCadastro" type="text" required>
+                <br>
+                <label for="emailCadastro">E-mail</label>
+                <input id="emailCadastro" type="email" required>
+                <br>
+                <label for="senhaCadastro">Senha</label>
+                <input id="senhaCadastro" type="password" required>
+                <br>
+                <label for="confirmarSenhaCadastro">Confirmar Senha</label>
+                <input id="confirmarSenhaCadastro" type="password" required>
+                <br>
+                <button type="submit">Cadastrar</button>
+                <p id="mensagemCadastro" aria-live="polite"></p>
+            </form>
+            <p>Já possui uma conta? <a href="login.html">Fazer Login</a></p>
+        </section>
+    </main>
 
-        <footer> <!-- RODAPÉ DO CORPO DO SITE -->
-            <p>2026 EduTech. Todos direitos reservados</p>
-            <p><a href="contato.html">Entre em contato</a></p>
-        </footer>
-   <script src="../JS/auth.js"></script>
+    <!-- -------------------------- -->
 
-    </body>
+    <footer> <!-- RODAPÉ DO CORPO DO SITE -->
+        <p>2026 EduTech. Todos direitos reservados</p>
+        <p><a href="contato.html">Entre em contato</a></p>
+    </footer>
+
+    <script src="../JS/auth.js"></script>
+</body>
 
 </html>

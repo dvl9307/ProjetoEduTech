@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Detalhes do Curso - EduTech</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sobre os cursos da EduTech">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <!-- CABEÇALHO DO SITE -->
+    <header>
+        <div><a href="../index.html" class="logo">Edu<span>Tech</span></a></div>
+       <nav class="menu">
+    <a href="../index.html">Início</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="cursos.html" class="ativo">Cursos</a>
+    <a href="contato.html">Contato</a>
+    <button id="btnLogout" type="button">Sair</button>
+         <a class="curso" href="detalhes-curso.html?id=${curso.id}">
+        </nav>
+    </header>
+    <!-- CONTEÚDO DA PÁGINA -->
+    <main class="container-detalhe-curso">
+        <p id="mensagemCarregamento">Carregando informações do curso</p>
+        <article id="conteudoCurso" class="detalhe-card">
+            <!-- Dados do curso inseridos pelo JavaScript -->
+        </article>
+    </main>
+    <!-- RODAPÉ DO SITE -->
+    <footer>
+        <p>2026 EduTech. Todos direitos reservados</p>
+        <p><a href="contato.html">Entre em contato</a></p>
+    </footer>
+    <script src="../JS/detalhes-curso.js"></script>
+</body>
+</html>
